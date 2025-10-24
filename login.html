@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10b981">
+    <title>Iniciar Sesión - AgroMarket</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+    <div class="auth-container" data-testid="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="logo" data-testid="logo">
+                    <svg width="40" height="40" viewBox="0 0 32 32" fill="currentColor">
+                        <path d="M16 4C14 4 12 6 12 8v4c0 2-2 4-4 4H4v12h24V16h-4c-2 0-4-2-4-4V8c0-2-2-4-4-4z"/>
+                    </svg>
+                    <span>AgroMarket</span>
+                </div>
+                <p class="auth-subtitle" data-testid="auth-subtitle">Conectando el campo con el futuro</p>
+            </div>
+
+            <!-- Tab Switcher -->
+            <div class="tabs" data-testid="auth-tabs">
+                <button class="tab active" data-tab="login" data-testid="tab-login">Iniciar Sesión</button>
+                <button class="tab" data-tab="register" data-testid="tab-register">Registrarse</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form" data-testid="login-form">
+                <div class="form-group">
+                    <label for="loginEmail">Correo Electrónico</label>
+                    <input 
+                        type="email" 
+                        id="loginEmail" 
+                        required 
+                        placeholder="tu@email.com"
+                        data-testid="login-email"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword">Contraseña</label>
+                    <input 
+                        type="password" 
+                        id="loginPassword" 
+                        required 
+                        placeholder="••••••••"
+                        data-testid="login-password"
+                    >
+                </div>
+
+                <div class="form-footer">
+                    <label class="checkbox">
+                        <input type="checkbox" id="rememberMe" data-testid="remember-me">
+                        <span>Recordarme</span>
+                    </label>
+                    <a href="#" class="link" data-testid="forgot-password">¿Olvidaste tu contraseña?</a>
+                </div>
+
+                <button type="submit" class="btn-primary btn-block" data-testid="btn-submit-login">Iniciar Sesión</button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" class="auth-form" style="display: none;" data-testid="register-form">
+                <div class="form-group">
+                    <label for="registerName">Nombre Completo</label>
+                    <input 
+                        type="text" 
+                        id="registerName" 
+                        required 
+                        placeholder="Tu nombre"
+                        data-testid="register-name"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="registerEmail">Correo Electrónico</label>
+                    <input 
+                        type="email" 
+                        id="registerEmail" 
+                        required 
+                        placeholder="tu@email.com"
+                        data-testid="register-email"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="registerPassword">Contraseña</label>
+                    <input 
+                        type="password" 
+                        id="registerPassword" 
+                        required 
+                        placeholder="••••••••"
+                        minlength="6"
+                        data-testid="register-password"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="registerRole">Tipo de Cuenta</label>
+                    <select id="registerRole" required data-testid="register-role">
+                        <option value="">Selecciona un tipo</option>
+                        <option value="productor">Productor Agrícola</option>
+                        <option value="empresa">Empresa Compradora</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerPhone">Teléfono</label>
+                    <input 
+                        type="tel" 
+                        id="registerPhone" 
+                        required 
+                        placeholder="+52 123 456 7890"
+                        data-testid="register-phone"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="registerLocation">Ubicación</label>
+                    <input 
+                        type="text" 
+                        id="registerLocation" 
+                        required 
+                        placeholder="Estado, México"
+                        data-testid="register-location"
+                    >
+                </div>
+
+                <label class="checkbox">
+                    <input type="checkbox" id="acceptTerms" required data-testid="accept-terms">
+                    <span>Acepto los <a href="#" class="link">términos y condiciones</a></span>
+                </label>
+
+                <button type="submit" class="btn-primary btn-block" data-testid="btn-submit-register">Crear Cuenta</button>
+            </form>
+
+            <div class="auth-footer" data-testid="auth-footer">
+                <a href="index.html" class="link" data-testid="back-home">← Volver al inicio</a>
+            </div>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button class="theme-toggle floating" data-testid="theme-toggle" aria-label="Cambiar tema">
+            <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="5"/>
+                <line x1="12" y1="1" x2="12" y2="3"/>
+                <line x1="12" y1="21" x2="12" y2="23"/>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                <line x1="1" y1="12" x2="3" y2="12"/>
+                <line x1="21" y1="12" x2="23" y2="12"/>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" data-testid="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

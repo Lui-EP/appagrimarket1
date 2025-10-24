@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10b981">
+    <title>Panel Empresa - AgroMarket</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+</head>
+<body class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar" data-testid="sidebar">
+        <div class="sidebar-header">
+            <div class="logo" data-testid="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor">
+                    <path d="M16 4C14 4 12 6 12 8v4c0 2-2 4-4 4H4v12h24V16h-4c-2 0-4-2-4-4V8c0-2-2-4-4-4z"/>
+                </svg>
+                <span>AgroMarket</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav" data-testid="sidebar-nav">
+            <a href="#" class="nav-item active" data-view="buscar" data-testid="nav-buscar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="m21 21-4.35-4.35"/>
+                </svg>
+                <span>Buscar Productos</span>
+            </a>
+            <a href="#" class="nav-item" data-view="favoritos" data-testid="nav-favoritos">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                </svg>
+                <span>Favoritos</span>
+                <span class="badge" id="favoritesCount" data-testid="favorites-count">0</span>
+            </a>
+            <a href="#" class="nav-item" data-view="comparador" data-testid="nav-comparador">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7"/>
+                    <rect x="14" y="3" width="7" height="7"/>
+                    <rect x="14" y="14" width="7" height="7"/>
+                    <rect x="3" y="14" width="7" height="7"/>
+                </svg>
+                <span>Comparador</span>
+                <span class="badge" id="compareCount" data-testid="compare-count">0</span>
+            </a>
+            <a href="#" class="nav-item" data-view="pedidos" data-testid="nav-pedidos">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <path d="M16 10a4 4 0 0 1-8 0"/>
+                </svg>
+                <span>Mis Pedidos</span>
+            </a>
+            <a href="#" class="nav-item" data-view="chats" data-testid="nav-chats">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+                <span>Mensajes</span>
+                <span class="badge" id="unreadCount" data-testid="unread-count">0</span>
+            </a>
+            <a href="#" class="nav-item" data-view="analitica" data-testid="nav-analitica">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="20" x2="12" y2="10"/>
+                    <line x1="18" y1="20" x2="18" y2="4"/>
+                    <line x1="6" y1="20" x2="6" y2="16"/>
+                </svg>
+                <span>Analítica</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="theme-toggle" data-testid="theme-toggle" aria-label="Cambiar tema">
+                <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"/>
+                    <line x1="12" y1="1" x2="12" y2="3"/>
+                    <line x1="12" y1="21" x2="12" y2="23"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="1" y1="12" x2="3" y2="12"/>
+                    <line x1="21" y1="12" x2="23" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+            <button class="btn-secondary btn-block" id="btnLogout" data-testid="btn-logout">Cerrar Sesión</button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <div class="top-bar" data-testid="top-bar">
+            <h1 id="pageTitle" data-testid="page-title">Buscar Productos</h1>
+            <div class="user-info" data-testid="user-info">
+                <div class="user-avatar" data-testid="user-avatar">E</div>
+                <div>
+                    <div class="user-name" id="userName" data-testid="user-name">Empresa</div>
+                    <div class="user-role" data-testid="user-role">Empresa Compradora</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Buscar View -->
+        <div id="buscarView" class="view active" data-testid="buscar-view">
+            <!-- Search Bar -->
+            <div class="search-section" data-testid="search-section">
+                <div class="search-box">
+                    <div class="search-input-wrapper">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.35-4.35"/>
+                        </svg>
+                        <input type="text" id="searchInput" placeholder="Buscar productos..." data-testid="search-input">
+                    </div>
+                    <button class="btn-search" data-testid="btn-search">Buscar</button>
+                </div>
+
+                <!-- Advanced Filters -->
+                <div class="filters-panel open" data-testid="filters-panel">
+                    <div class="filters-grid">
+                        <div class="filter-group">
+                            <label>Categoría</label>
+                            <select id="categoryFilter" data-testid="category-filter">
+                                <option value="">Todas</option>
+                                <option value="maiz">Maíz</option>
+                                <option value="cacahuate">Cacahuate</option>
+                                <option value="sorgo">Sorgo</option>
+                                <option value="frijol">Frijol</option>
+                                <option value="chile">Chile</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label>Precio (MXN)</label>
+                            <div class="price-inputs">
+                                <input type="number" id="priceMin" placeholder="Min" data-testid="price-min">
+                                <span>-</span>
+                                <input type="number" id="priceMax" placeholder="Max" data-testid="price-max">
+                            </div>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label>Ubicación</label>
+                            <input type="text" id="locationFilter" placeholder="Estado" data-testid="location-filter">
+                        </div>
+
+                        <div class="filter-group">
+                            <label>Calificación Mínima</label>
+                            <select id="ratingFilter" data-testid="rating-filter">
+                                <option value="0">Todas</option>
+                                <option value="3">3+ ⭐</option>
+                                <option value="4">4+ ⭐</option>
+                                <option value="4.5">4.5+ ⭐</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label>Ordenar por</label>
+                            <select id="sortFilter" data-testid="sort-filter">
+                                <option value="recent">Más recientes</option>
+                                <option value="price-low">Precio: Menor</option>
+                                <option value="price-high">Precio: Mayor</option>
+                                <option value="rating">Mejor calificados</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn-primary" id="applyFilters" data-testid="apply-filters">Aplicar Filtros</button>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid" id="productsGrid" data-testid="products-grid">
+                <!-- Products will be loaded here -->
+            </div>
+
+            <div class="no-results" id="noResults" style="display: none;" data-testid="no-results">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="m21 21-4.35-4.35"/>
+                </svg>
+                <h3>No se encontraron productos</h3>
+                <p>Intenta ajustar los filtros de búsqueda</p>
+            </div>
+        </div>
+
+        <!-- Favoritos View -->
+        <div id="favoritosView" class="view" data-testid="favoritos-view" style="display: none;">
+            <div class="products-grid" id="favoritosGrid" data-testid="favoritos-grid">
+                <!-- Favorite products will be loaded here -->
+            </div>
+            <div class="no-results" id="noFavorites" style="display: none;" data-testid="no-favorites">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                </svg>
+                <h3>No tienes favoritos aún</h3>
+                <p>Guarda productos para seguimiento rápido</p>
+            </div>
+        </div>
+
+        <!-- Comparador View -->
+        <div id="comparadorView" class="view" data-testid="comparador-view" style="display: none;">
+            <div class="view-header">
+                <p>Selecciona hasta 3 productos para comparar</p>
+                <button class="btn-secondary" id="btnClearCompare" data-testid="btn-clear-compare">Limpiar</button>
+            </div>
+            
+            <div class="compare-container" id="compareContainer" data-testid="compare-container">
+                <!-- Comparison table will be loaded here -->
+            </div>
+
+            <div class="no-results" id="noCompare" data-testid="no-compare">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="3" y="3" width="7" height="7"/>
+                    <rect x="14" y="3" width="7" height="7"/>
+                </svg>
+                <h3>No hay productos para comparar</h3>
+                <p>Agrega productos desde la búsqueda usando el botón "Comparar"</p>
+            </div>
+        </div>
+
+        <!-- Pedidos View -->
+        <div id="pedidosView" class="view" data-testid="pedidos-view" style="display: none;">
+            <div class="card">
+                <h3>Historial de Pedidos</h3>
+                <div id="ordersList" class="orders-list" data-testid="orders-list">
+                    <!-- Orders will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Chats View -->
+        <div id="chatsView" class="view" data-testid="chats-view" style="display: none;">
+            <div class="chat-container">
+                <div class="chat-list" id="chatList" data-testid="chat-list">
+                    <h3>Conversaciones</h3>
+                    <div id="chatListItems" data-testid="chat-list-items">
+                        <!-- Chat list items will be loaded here -->
+                    </div>
+                </div>
+                <div class="chat-window" id="chatWindow" data-testid="chat-window">
+                    <div class="chat-empty" data-testid="chat-empty">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        </svg>
+                        <p>Selecciona una conversación</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analítica View -->
+        <div id="analiticaView" class="view" data-testid="analitica-view" style="display: none;">
+            <div class="stats-grid" data-testid="stats-grid">
+                <div class="stat-card" data-testid="stat-busquedas">
+                    <div class="stat-icon">🔍</div>
+                    <div>
+                        <div class="stat-value" id="totalSearches" data-testid="total-searches">0</div>
+                        <div class="stat-label">Búsquedas Realizadas</div>
+                    </div>
+                </div>
+                <div class="stat-card" data-testid="stat-pedidos">
+                    <div class="stat-icon">📦</div>
+                    <div>
+                        <div class="stat-value" id="totalOrders" data-testid="total-orders">0</div>
+                        <div class="stat-label">Pedidos Realizados</div>
+                    </div>
+                </div>
+                <div class="stat-card" data-testid="stat-gasto">
+                    <div class="stat-icon">💸</div>
+                    <div>
+                        <div class="stat-value" id="totalSpent" data-testid="total-spent">$0</div>
+                        <div class="stat-label">Gasto Total</div>
+                    </div>
+                </div>
+                <div class="stat-card" data-testid="stat-proveedores">
+                    <div class="stat-icon">🤝</div>
+                    <div>
+                        <div class="stat-value" id="totalSuppliers" data-testid="total-suppliers">0</div>
+                        <div class="stat-label">Proveedores Contactados</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card" data-testid="chart-tendencias">
+                    <h3>Tendencias de Compra</h3>
+                    <canvas id="purchaseTrendsChart"></canvas>
+                </div>
+                <div class="chart-card" data-testid="chart-categorias">
+                    <h3>Compras por Categoría</h3>
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal: Product Detail -->
+    <div id="productDetailModal" class="modal" data-testid="product-detail-modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h2 id="productDetailTitle" data-testid="product-detail-title">Detalle del Producto</h2>
+                <button class="modal-close" data-testid="modal-close">&times;</button>
+            </div>
+            <div id="productDetailContent" data-testid="product-detail-content">
+                <!-- Product details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" data-testid="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

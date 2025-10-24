@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10b981">
+    <title>AgroMarket - Marketplace Agrícola</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" data-testid="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo" data-testid="logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor">
+                        <path d="M16 4C14 4 12 6 12 8v4c0 2-2 4-4 4H4v12h24V16h-4c-2 0-4-2-4-4V8c0-2-2-4-4-4z"/>
+                    </svg>
+                    <span>AgroMarket</span>
+                </div>
+                
+                <nav class="nav" data-testid="main-nav">
+                    <a href="#" data-testid="nav-inicio">Inicio</a>
+                    <a href="#" data-testid="nav-productos">Productos</a>
+                    <a href="#" data-testid="nav-acerca">Acerca</a>
+                </nav>
+
+                <div class="header-actions">
+                    <button class="theme-toggle" data-testid="theme-toggle" aria-label="Cambiar tema">
+                        <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"/>
+                            <line x1="12" y1="1" x2="12" y2="3"/>
+                            <line x1="12" y1="21" x2="12" y2="23"/>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                            <line x1="1" y1="12" x2="3" y2="12"/>
+                            <line x1="21" y1="12" x2="23" y2="12"/>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                        </svg>
+                        <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                        </svg>
+                    </button>
+                    
+                    <button class="btn-primary" data-testid="btn-login" id="btnLogin">Iniciar Sesión</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" data-testid="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title" data-testid="hero-title">Conectando Productores con Empresas</h1>
+                <p class="hero-subtitle" data-testid="hero-subtitle">La plataforma digital que revoluciona el comercio agrícola en México</p>
+                
+                <!-- Search Bar -->
+                <div class="search-box" data-testid="search-box">
+                    <div class="search-input-wrapper">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.35-4.35"/>
+                        </svg>
+                        <input type="text" id="searchInput" placeholder="Buscar productos agrícolas..." data-testid="search-input">
+                    </div>
+                    <button class="btn-search" data-testid="btn-search">Buscar</button>
+                </div>
+
+                <!-- Quick Filters -->
+                <div class="quick-filters" data-testid="quick-filters">
+                    <button class="filter-chip" data-category="maiz" data-testid="filter-maiz">🌽 Maíz</button>
+                    <button class="filter-chip" data-category="cacahuate" data-testid="filter-cacahuate">🥜 Cacahuate</button>
+                    <button class="filter-chip" data-category="sorgo" data-testid="filter-sorgo">🌾 Sorgo</button>
+                    <button class="filter-chip" data-category="frijol" data-testid="filter-frijol">🫘 Frijol</button>
+                    <button class="filter-chip" data-category="chile" data-testid="filter-chile">🌶️ Chile</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="products-section" data-testid="products-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-testid="products-title">Productos Destacados</h2>
+                <div class="filters-toggle">
+                    <button class="btn-secondary" data-testid="btn-filters">Filtros Avanzados</button>
+                </div>
+            </div>
+
+            <!-- Advanced Filters Panel -->
+            <div class="filters-panel" id="filtersPanel" data-testid="filters-panel" style="display: none;">
+                <div class="filters-grid">
+                    <div class="filter-group">
+                        <label>Rango de Precio (MXN)</label>
+                        <div class="price-inputs">
+                            <input type="number" id="priceMin" placeholder="Min" data-testid="price-min">
+                            <span>-</span>
+                            <input type="number" id="priceMax" placeholder="Max" data-testid="price-max">
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Ubicación</label>
+                        <input type="text" id="locationFilter" placeholder="Estado o región" data-testid="location-filter">
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Calificación Mínima</label>
+                        <select id="ratingFilter" data-testid="rating-filter">
+                            <option value="0">Todas</option>
+                            <option value="3">3+ estrellas</option>
+                            <option value="4">4+ estrellas</option>
+                            <option value="4.5">4.5+ estrellas</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Ordenar por</label>
+                        <select id="sortFilter" data-testid="sort-filter">
+                            <option value="recent">Más recientes</option>
+                            <option value="price-low">Precio: Menor a Mayor</option>
+                            <option value="price-high">Precio: Mayor a Menor</option>
+                            <option value="rating">Mejor calificados</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn-primary" id="applyFilters" data-testid="apply-filters">Aplicar Filtros</button>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid" id="productsGrid" data-testid="products-grid">
+                <!-- Products will be loaded here dynamically -->
+            </div>
+
+            <div class="no-results" id="noResults" style="display: none;" data-testid="no-results">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="m21 21-4.35-4.35"/>
+                </svg>
+                <h3>No se encontraron productos</h3>
+                <p>Intenta ajustar los filtros de búsqueda</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" data-testid="features-section">
+        <div class="container">
+            <h2 class="text-center" data-testid="features-title">¿Por qué AgroMarket?</h2>
+            <div class="features-grid">
+                <div class="feature-card" data-testid="feature-verified">
+                    <div class="feature-icon">✓</div>
+                    <h3>Productores Verificados</h3>
+                    <p>Sistema de calificaciones y reseñas para garantizar calidad</p>
+                </div>
+                <div class="feature-card" data-testid="feature-prices">
+                    <div class="feature-icon">💰</div>
+                    <h3>Mejores Precios</h3>
+                    <p>Conexión directa eliminando intermediarios</p>
+                </div>
+                <div class="feature-card" data-testid="feature-chat">
+                    <div class="feature-icon">💬</div>
+                    <h3>Chat Directo</h3>
+                    <p>Comunicación instantánea entre productores y empresas</p>
+                </div>
+                <div class="feature-card" data-testid="feature-analytics">
+                    <div class="feature-icon">📊</div>
+                    <h3>Analítica Avanzada</h3>
+                    <p>Dashboard con insights de mercado y tendencias</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" data-testid="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>AgroMarket</h4>
+                    <p>Revolucionando el comercio agrícola en México</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces</h4>
+                    <a href="#">Acerca de Nosotros</a>
+                    <a href="#">Contacto</a>
+                    <a href="#">Términos y Condiciones</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Soporte</h4>
+                    <a href="#">Centro de Ayuda</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Reportar Problema</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 AgroMarket. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" data-testid="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10b981">
+    <title>Panel Productor - AgroMarket</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+</head>
+<body class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar" data-testid="sidebar">
+        <div class="sidebar-header">
+            <div class="logo" data-testid="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor">
+                    <path d="M16 4C14 4 12 6 12 8v4c0 2-2 4-4 4H4v12h24V16h-4c-2 0-4-2-4-4V8c0-2-2-4-4-4z"/>
+                </svg>
+                <span>AgroMarket</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav" data-testid="sidebar-nav">
+            <a href="#" class="nav-item active" data-view="dashboard" data-testid="nav-dashboard">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7"/>
+                    <rect x="14" y="3" width="7" height="7"/>
+                    <rect x="14" y="14" width="7" height="7"/>
+                    <rect x="3" y="14" width="7" height="7"/>
+                </svg>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-view="productos" data-testid="nav-productos">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <path d="M16 10a4 4 0 0 1-8 0"/>
+                </svg>
+                <span>Mis Productos</span>
+            </a>
+            <a href="#" class="nav-item" data-view="inventario" data-testid="nav-inventario">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                    <line x1="12" y1="22.08" x2="12" y2="12"/>
+                </svg>
+                <span>Inventario</span>
+            </a>
+            <a href="#" class="nav-item" data-view="chats" data-testid="nav-chats">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+                <span>Mensajes</span>
+                <span class="badge" id="unreadCount" data-testid="unread-count">0</span>
+            </a>
+            <a href="#" class="nav-item" data-view="reviews" data-testid="nav-reviews">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+                <span>Calificaciones</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="theme-toggle" data-testid="theme-toggle" aria-label="Cambiar tema">
+                <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"/>
+                    <line x1="12" y1="1" x2="12" y2="3"/>
+                    <line x1="12" y1="21" x2="12" y2="23"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="1" y1="12" x2="3" y2="12"/>
+                    <line x1="21" y1="12" x2="23" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+            <button class="btn-secondary btn-block" id="btnLogout" data-testid="btn-logout">Cerrar Sesión</button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <div class="top-bar" data-testid="top-bar">
+            <h1 id="pageTitle" data-testid="page-title">Dashboard</h1>
+            <div class="user-info" data-testid="user-info">
+                <div class="user-avatar" data-testid="user-avatar">P</div>
+                <div>
+                    <div class="user-name" id="userName" data-testid="user-name">Productor</div>
+                    <div class="user-role" data-testid="user-role">Productor Agrícola</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard View -->
+        <div id="dashboardView" class="view active" data-testid="dashboard-view">
+            <!-- Stats Cards -->
+            <div class="stats-grid" data-testid="stats-grid">
+                <div class="stat-card" data-testid="stat-productos">
+                    <div class="stat-icon">📦</div>
+                    <div>
+                        <div class="stat-value" id="totalProducts" data-testid="total-products">0</div>
+                        <div class="stat-label">Productos Activos</div>
+                    </div>
+                </div>
+                <div class="stat-card" data-testid="stat-ventas">
+                    <div class="stat-icon">💰</div>
+                    <div>
+                        <div class="stat-value" id="totalSales" data-testid="total-sales">$0</div>
+                        <div class="stat-label">Ventas Totales</div>
+                    </div>
+                </div>
+                <div class="stat-card" data-testid="stat-mensajes">
+                    <div class="stat-icon">💬</div>
+                    <div>
+                        <div class="stat-value" id="totalMessages" data-testid="total-messages">0</div>
+                        <div class="stat-label">Mensajes</div>
+                    </div>
+                </div>
+                <div class="stat-card" data-testid="stat-rating">
+                    <div class="stat-icon">⭐</div>
+                    <div>
+                        <div class="stat-value" id="avgRating" data-testid="avg-rating">0.0</div>
+                        <div class="stat-label">Calificación Promedio</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="charts-grid">
+                <div class="chart-card" data-testid="chart-ventas">
+                    <h3>Ventas Mensuales</h3>
+                    <canvas id="salesChart"></canvas>
+                </div>
+                <div class="chart-card" data-testid="chart-productos">
+                    <h3>Productos Más Vendidos</h3>
+                    <canvas id="productsChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="card" data-testid="recent-activity">
+                <h3>Actividad Reciente</h3>
+                <div id="activityFeed" class="activity-feed" data-testid="activity-feed">
+                    <!-- Activity items will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Productos View -->
+        <div id="productosView" class="view" data-testid="productos-view" style="display: none;">
+            <div class="view-header">
+                <button class="btn-primary" id="btnNewProduct" data-testid="btn-new-product">+ Nuevo Producto</button>
+            </div>
+
+            <div class="products-list" id="productsList" data-testid="products-list">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Inventario View -->
+        <div id="inventarioView" class="view" data-testid="inventario-view" style="display: none;">
+            <div class="card">
+                <h3>Control de Inventario</h3>
+                <div id="inventoryList" class="inventory-list" data-testid="inventory-list">
+                    <!-- Inventory items will be loaded here -->
+                </div>
+            </div>
+
+            <div class="card" data-testid="inventory-alerts">
+                <h3>Alertas de Inventario Bajo</h3>
+                <div id="lowStockAlerts" data-testid="low-stock-alerts">
+                    <!-- Low stock alerts will be shown here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Chats View -->
+        <div id="chatsView" class="view" data-testid="chats-view" style="display: none;">
+            <div class="chat-container">
+                <div class="chat-list" id="chatList" data-testid="chat-list">
+                    <h3>Conversaciones</h3>
+                    <div id="chatListItems" data-testid="chat-list-items">
+                        <!-- Chat list items will be loaded here -->
+                    </div>
+                </div>
+                <div class="chat-window" id="chatWindow" data-testid="chat-window">
+                    <div class="chat-empty" data-testid="chat-empty">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        </svg>
+                        <p>Selecciona una conversación</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reviews View -->
+        <div id="reviewsView" class="view" data-testid="reviews-view" style="display: none;">
+            <div class="reviews-summary" data-testid="reviews-summary">
+                <div class="rating-overview">
+                    <div class="rating-big" id="overallRating" data-testid="overall-rating">0.0</div>
+                    <div class="stars-big" id="overallStars" data-testid="overall-stars"></div>
+                    <div class="rating-count" id="reviewCount" data-testid="review-count">0 calificaciones</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Calificaciones Recientes</h3>
+                <div id="reviewsList" class="reviews-list" data-testid="reviews-list">
+                    <!-- Reviews will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal: New/Edit Product -->
+    <div id="productModal" class="modal" data-testid="product-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="productModalTitle" data-testid="product-modal-title">Nuevo Producto</h2>
+                <button class="modal-close" data-testid="modal-close">&times;</button>
+            </div>
+            <form id="productForm" data-testid="product-form">
+                <input type="hidden" id="productId">
+                <div class="form-group">
+                    <label for="productTitle">Título</label>
+                    <input type="text" id="productTitle" required data-testid="product-title">
+                </div>
+                <div class="form-group">
+                    <label for="productCategory">Categoría</label>
+                    <select id="productCategory" required data-testid="product-category">
+                        <option value="">Seleccionar</option>
+                        <option value="maiz">Maíz</option>
+                        <option value="cacahuate">Cacahuate</option>
+                        <option value="sorgo">Sorgo</option>
+                        <option value="frijol">Frijol</option>
+                        <option value="chile">Chile</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productPrice">Precio (MXN)</label>
+                        <input type="number" id="productPrice" required min="0" step="0.01" data-testid="product-price">
+                    </div>
+                    <div class="form-group">
+                        <label for="productVolume">Volumen (kg/ton)</label>
+                        <input type="text" id="productVolume" required data-testid="product-volume">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="productLocation">Ubicación</label>
+                    <input type="text" id="productLocation" required data-testid="product-location">
+                </div>
+                <div class="form-group">
+                    <label for="productStock">Stock Disponible (kg)</label>
+                    <input type="number" id="productStock" required min="0" data-testid="product-stock">
+                </div>
+                <div class="form-group">
+                    <label for="productDescription">Descripción</label>
+                    <textarea id="productDescription" rows="4" required data-testid="product-description"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>URL de Imagen</label>
+                    <input type="url" id="productImage" placeholder="https://..." data-testid="product-image">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" data-dismiss="modal" data-testid="btn-cancel">Cancelar</button>
+                    <button type="submit" class="btn-primary" data-testid="btn-save-product">Guardar Producto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" data-testid="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
